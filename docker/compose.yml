@@ -1,0 +1,22 @@
+# docker compose -f docker/compose.yml up -d       → http://127.0.0.1:8642/
+# docker compose -f docker/compose.yml run --rm ders gen tez --budget-tokens 200000
+services:
+  ders:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    # The code only ever binds 127.0.0.1; host networking keeps that rule
+    # literal instead of hiding a wildcard bind behind a port mapping.
+    network_mode: host
+    volumes:
+      - ../courses:/app/courses
+      - ../data:/app/data
+    # Secrets stay in the host environment — never in the image or a course.
+    # Only `ders gen` (an explicit, build-time command) reads these.
+    environment:
+      - DERS_LLM_API_KEY
+      - DERS_LLM_BASE_URL
+      - DERS_MODEL_CHEAP
+      - DERS_MODEL_BALANCED
+      - DERS_MODEL_MAX
+    restart: unless-stopped

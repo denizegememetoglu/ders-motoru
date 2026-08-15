@@ -1,0 +1,11 @@
+# Build context = repo root. Courses and data are volumes, never image layers
+# (course content may derive from confidential material).
+.git
+.venv
+node_modules
+courses
+data
+tests
+docker
+**/.ders-cache
+**/__pycache__

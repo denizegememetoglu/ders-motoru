@@ -137,7 +137,9 @@ def cmd_gen(args) -> int:
     client = OpenAICompatibleClient.from_environment()
     if client is None:
         print("Not: DERS_LLM_API_KEY / DERS_LLM_BASE_URL ayarlı değil — "
-              "deterministik taslak + stub üretilecek.")
+              "deterministik taslak + stub üretilecek. Alternatif: modules/*.json "
+              "dosyalarını Claude Code'a yazdır (bkz. CLAUDE.md), doctor/build kapıları "
+              "aynı şekilde çalışır.")
     budget = TokenBudget(args.budget_tokens)
     try:
         outline_result = ensure_outline(course_dir, client=client, budget=budget,

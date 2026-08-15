@@ -4,12 +4,12 @@
 
 /* ---------------- islands (course map) ---------------- */
 #islands {
+  /* #app lays views out as a flex row: without flex-grow the view is
+     content-width and its background edge draws a seam against body. */
+  flex: 1 1 auto;
   min-height: 100vh;
   padding: var(--s10) var(--s6);
-  background:
-    radial-gradient(1100px 500px at 70% -10%, rgba(160, 140, 240, 0.08), transparent),
-    radial-gradient(900px 420px at 10% 110%, rgba(95, 208, 214, 0.06), transparent),
-    var(--bg-deep);
+  background: var(--bg-deep);
 }
 .islands-head { max-width: 920px; margin: 0 auto var(--s8); text-align: center; }
 .islands-head h1 { font-size: var(--fs-2xl); letter-spacing: 0.02em; }
@@ -63,6 +63,7 @@
 
 /* ---------------- ambient dashboard ---------------- */
 #dash {
+  flex: 1 1 auto;
   min-height: 100vh;
   padding: var(--s8);
   display: flex;

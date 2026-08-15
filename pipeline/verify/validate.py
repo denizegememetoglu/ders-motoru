@@ -37,6 +37,27 @@ _LETTERS = re.compile(r"[A-Za-zçğıöşüÇĞİÖŞÜ]")
 _DIACRITICS = re.compile(r"[çğıöşüÇĞİÖŞÜ]")
 MIN_SCAN_LETTERS = 300  # short blocks: ratio too noisy to judge
 MIN_DIA_PCT = 3         # healthy Turkish prose measures 7–11%
+MIN_ASCII_TR_HITS = 2   # ratio alone also fires on English/unit-table blocks
+
+# ASCII spellings of common Turkish words that normally carry diacritics.
+# A low diacritic ratio by itself is not proof of drift: quote banks written
+# in English on purpose and symbol/unit-heavy tables measure near 0% too.
+# Drift is only reported when the text also CONTAINS Turkish typed without
+# its letters — these tokens don't occur in genuine English or math prose.
+_ASCII_TURKISH = re.compile(
+    r"\b(?:icin|cunku|degil|soyle|boyle|nasil|buyuk|kucuk|dusuk|yuksek|"
+    r"gecis\w*|olcum\w*|olcul\w*|cozelti\w*|cozunme\w*|cozum\w*|yuzey\w*|"
+    r"uzeri\w*|ustun\w*|dogru\w*|yanlis\w*|gorul\w*|gorun\w*|dusun\w*|"
+    # bare "sonuc" only: suffixed forms (sonucu, sonuca) soften ç→c and are
+    # correct Turkish without any diacritic in the word
+    r"dusus\w*|dusuy\w*|sicaklik\w*|degisken\w*|deger\w*|sonuc|"
+    r"surec\w*|ornek\w*|ogren\w*|kosul\w*|olcek\w*|yontem\w*|acikla\w*|"
+    r"onemli|gunes|isik|suphe\w*|baglan\w*|gozlenen|egilim)\b")
+
+# IGNORECASE would be wrong here: Python folds ASCII "i" against dotless
+# "ı", so properly-written "nasıl" would match the drift token "nasil".
+# Instead the scanned text is lowercased Turkish-style before matching.
+_TR_FOLD = str.maketrans({"I": "ı", "İ": "i"})
 
 
 def _turkish_strings(node, out: list[str]) -> None:
@@ -60,7 +81,10 @@ def _dia_drift(block: dict) -> bool:
     letters = len(_LETTERS.findall(text))
     if letters <= MIN_SCAN_LETTERS:
         return False
-    return 100 * len(_DIACRITICS.findall(text)) / letters < MIN_DIA_PCT
+    if 100 * len(_DIACRITICS.findall(text)) / letters >= MIN_DIA_PCT:
+        return False
+    folded = text.translate(_TR_FOLD).lower()
+    return len(_ASCII_TURKISH.findall(folded)) >= MIN_ASCII_TR_HITS
 
 
 def _check_code(block: dict, where: str, issues: list[Issue]) -> None:

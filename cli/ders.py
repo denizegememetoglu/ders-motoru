@@ -6,6 +6,7 @@ only; nothing here phones anywhere but 127.0.0.1.
 
     ders new <slug> --title "..."      scaffold an empty course
     ders add <slug> [files...]         drop sources in, run S0 ingest
+    ders gen <slug>                    S1 outline (approval gate) + S2 modules
     ders build <slug>                  resolve + verify + write content/
     ders doctor <slug>                 audit a course, write nothing
     ders serve [--port 8642]           serve engine + all courses + API
@@ -117,6 +118,48 @@ def cmd_add(args) -> int:
     for name in manifest.get("skipped", []):
         print(f"  ! desteklenmeyen tür, atlandı: {name}")
     print(f"{len(manifest['sources'])} kaynak hazır → şimdi: ders build {args.slug}")
+    return 0
+
+
+def cmd_gen(args) -> int:
+    course_dir = _course_dir(args)
+    if course_dir is None:
+        return 1
+    try:
+        from pipeline.generate.client import OpenAICompatibleClient, TokenBudget
+        from pipeline.generate.modules import generate_modules
+        from pipeline.generate.outline import ensure_outline
+    except ImportError as err:
+        print(f"HATA: pipeline bağımlılıkları eksik ({err}) — `uv run ./ders gen ...`",
+              file=sys.stderr)
+        return 1
+    client = OpenAICompatibleClient.from_environment()
+    if client is None:
+        print("Not: DERS_LLM_API_KEY / DERS_LLM_BASE_URL ayarlı değil — "
+              "deterministik taslak + stub üretilecek.")
+    budget = TokenBudget(args.budget_tokens)
+    try:
+        outline_result = ensure_outline(course_dir, client=client, budget=budget,
+                                        approve=args.approve_outline)
+    except FileNotFoundError:
+        print(f"HATA: kaynak manifestosu yok — önce: ders add {args.slug}", file=sys.stderr)
+        return 1
+    if not outline_result.approved:
+        print(f"Taslak hazır: {outline_result.path}")
+        print(f"İncele, sonra onayla: ders gen {args.slug} --approve-outline")
+        return 1
+    report = generate_modules(course_dir, outline_result.outline,
+                              client=client, budget=budget, force=args.force)
+    _print_issues(report.issues)
+    for mid in report.written:
+        mark = " (needsHuman)" if mid in report.needs_human else ""
+        print(f"+ modules/{mid}.json{mark}")
+    for mid in report.skipped:
+        print(f"= modules/{mid}.json korundu (üzerine yazmak için --force)")
+    if report.budget.get("limit") is not None:
+        print(f"bütçe: {report.budget['charged']}/{report.budget['limit']} "
+              f"({len(report.budget['skipped'])} atlandı)")
+    print(f"{len(report.written)} modül üretildi → şimdi: ders build {args.slug}")
     return 0
 
 
@@ -259,6 +302,17 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("files", nargs="*", help="PDF/xlsx/md/py... (boşsa sadece yeniden tara)")
     p.add_argument("--courses-dir")
     p.set_defaults(fn=cmd_add)
+
+    p = sub.add_parser("gen", help="S1 taslak (onay kapısı) + S2 modül üretimi")
+    p.add_argument("slug")
+    p.add_argument("--courses-dir")
+    p.add_argument("--approve-outline", action="store_true",
+                   help="outline.json'u onayla — üretim ancak onaydan sonra başlar")
+    p.add_argument("--budget-tokens", type=int,
+                   help="sert token tavanı; aşılacak istekler hiç gönderilmez")
+    p.add_argument("--force", action="store_true",
+                   help="var olan modules/*.json dosyalarının üzerine yaz")
+    p.set_defaults(fn=cmd_gen)
 
     p = sub.add_parser("build", help="kursu derle: resolve + verify + content/")
     p.add_argument("slug")

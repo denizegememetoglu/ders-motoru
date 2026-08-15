@@ -242,7 +242,14 @@ def ensure_outline(
                 result = client.call_json(body)
                 candidate = result.payload
                 cache.put("outline", key, candidate)
-    outline = _validate_outline(candidate, course_dir, source_hash)
+    try:
+        outline = _validate_outline(candidate, course_dir, source_hash)
+    except GenerationError as exc:
+        # A malformed model draft must not strand S1: fall back to the
+        # deterministic outline and record why, instead of crashing.
+        fallback = _heuristic_outline(course_dir, inventory, source_hash)
+        fallback["notes"] = f"Model taslağı doğrulanamadı ({exc}); deterministik taslak yazıldı."
+        outline = _validate_outline(fallback, course_dir, source_hash)
     if approve:
         outline["approved"] = True
         outline["approvedAt"] = "explicit-cli-approval"

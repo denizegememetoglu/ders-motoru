@@ -161,6 +161,22 @@ class OpenAICompatibleClient:
             "response_format": {"type": "json_object"},
         }
 
+    @staticmethod
+    def with_feedback(body: dict[str, Any], previous: Any, error: str) -> dict[str, Any]:
+        """Extend the conversation with the rejected attempt and the reason.
+
+        The original messages stay untouched at the front, so the byte-stable
+        prompt prefix — and any provider-side prompt cache — survives retries.
+        """
+        shown = json.dumps(previous, ensure_ascii=False)[:2000]
+        messages = list(body["messages"]) + [
+            {"role": "assistant", "content": shown},
+            {"role": "user", "content":
+                f"Bu çıktı reddedildi: {error}\n"
+                "Aynı görevi tekrar yap ve SADECE düzeltilmiş JSON nesnesini döndür."},
+        ]
+        return {**body, "messages": messages}
+
     def call_json(self, body: dict[str, Any]) -> LLMResult:
         def request(payload: dict[str, Any]) -> dict[str, Any]:
             raw = json.dumps(payload, ensure_ascii=False).encode("utf-8")

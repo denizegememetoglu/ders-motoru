@@ -11,6 +11,7 @@ only; nothing here phones anywhere but 127.0.0.1.
     ders doctor <slug>                 audit a course, write nothing
     ders serve [--port 8642]           serve engine + all courses + API
     ders stats [slug] [--days 14]      real engaged-time numbers, terminal bars
+    ders review [--limit N]            due FSRS cards in the terminal
     ders import-legacy dump.json       import a browser localStorage dump
 
 Build-time commands (add/build/doctor) lazily import pipeline/, which needs
@@ -260,6 +261,14 @@ def cmd_stats(args) -> int:
     return 0
 
 
+# ---------------------------------------------------------------- review
+
+def cmd_review(args) -> int:
+    from cli.review import run_review
+    courses_dir = Path(args.courses_dir) if args.courses_dir else COURSES_DIR
+    return run_review(ROOT, courses_dir, DB_PATH, limit=args.limit)
+
+
 # ---------------------------------------------------------------- import-legacy
 
 def cmd_import_legacy(args) -> int:
@@ -337,6 +346,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("slug", nargs="?")
     p.add_argument("--days", type=int, default=14)
     p.set_defaults(fn=cmd_stats)
+
+    p = sub.add_parser("review", help="vadesi gelen FSRS kartlarını terminalde tekrar et")
+    p.add_argument("--limit", type=int, help="en fazla N kart")
+    p.add_argument("--courses-dir")
+    p.set_defaults(fn=cmd_review)
 
     p = sub.add_parser("import-legacy", help="tarayıcı localStorage dökümünü içe aktar")
     p.add_argument("dump", help="JSON dosyası: copy(JSON.stringify(localStorage))")

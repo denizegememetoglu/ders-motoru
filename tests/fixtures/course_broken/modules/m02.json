@@ -1,0 +1,29 @@
+{
+  "id": "m02",
+  "num": 2,
+  "title": "Bozuk modül iki",
+  "estMinutes": 10,
+  "_note": "Tohumlu defektler: quiz answer aralık dışı (#0), çözülmez hotspot (#1), starter==solution (#2), kendi check'ini geçmeyen solution + bozuk regex (#3), eksik görsel (#4)",
+  "blocks": [
+    {"type": "quiz", "q": "Hangisi doğru?", "choices": ["Birinci", "İkinci", "Üçüncü"], "answer": 7,
+     "explain": "Cevap anahtarı bilerek aralık dışında."},
+    {"type": "paperPage", "paper": "test-paper", "page": 1,
+     "intro": "Çözülemeyen hotspot örneği",
+     "hotspots": [
+       {"id": "p1-yok", "label": "Bulunamayacak cümle",
+        "search": "bu cumle sentetik pdf icinde kesinlikle gecmiyor 12345",
+        "explain": "Bu arama dizesi PDF'te yok; resolve MISS vermeli."}
+     ]},
+    {"type": "code", "title": "Görev diye bir şey kalmamış",
+     "starter": "print('merhaba')\n",
+     "solution": "print('merhaba')\n"},
+    {"type": "code", "title": "Kendini geçemeyen çözüm",
+     "starter": "# donut_count degiskenini hesapla\n",
+     "solution": "print('ok')\n",
+     "checks": [
+       {"pattern": "donut_count", "msg": "donut_count adında bir değişken bekleniyor"},
+       {"pattern": "([", "msg": "bilerek derlenmeyen regex"}
+     ]},
+    {"type": "img", "src": "img/olmayan-gorsel.png", "alt": "Eksik görsel defekti"}
+  ]
+}

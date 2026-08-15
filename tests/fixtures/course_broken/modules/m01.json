@@ -1,0 +1,15 @@
+{
+  "id": "m01",
+  "num": 1,
+  "title": "Bozuk modül bir",
+  "_note": "Tohumlu defektler: estMinutes yok (modül), ASCII drift (#1), boş accept (#2), eksik match çifti (#3)",
+  "blocks": [
+    {"type": "h", "text": "Tohumlanmış defektler — birinci grup"},
+    {"type": "text", "html": "<p>Bu modulde tasima bandi uzerindeki olcumleri inceliyoruz. Bant hizi yukseldiginde kameranin urettigi guven puani dusuyor ve ret kutusuna dusen urun sayisi belirgin bicimde artiyor. Olcum duzenegi supheye yer birakmayacak sekilde kuruldugu icin gozlenen dusus dogrudan bant hizina baglanabilir. Tekrarlanan denemelerde ayni egilim goruldu, sonuclar tutarli ve olculebilir durumda. Bu paragraf bilerek Turkce harf kullanilmadan yazildi ve dogrulayicinin bunu yakalamasi gerekiyor.</p>"},
+    {"type": "fill", "prompt": "Eşik değeri kaçtı?", "accept": [], "hint": "accept listesi bilerek boş"},
+    {"type": "match", "prompt": "Terimleri eşleştir", "pairs": [
+      {"left": "eşik", "right": "threshold"},
+      {"left": "taşıma bandı"}
+    ]}
+  ]
+}

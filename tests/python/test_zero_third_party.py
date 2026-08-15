@@ -7,7 +7,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 STUDY_PACKAGES = ("store", "server", "cli")
-LOCAL = set(STUDY_PACKAGES)
+# `pipeline` is the build-time package: cli imports it lazily inside the
+# add/build/doctor commands only, so serve/stats never load its 3rd-party deps.
+LOCAL = set(STUDY_PACKAGES) | {"pipeline"}
 
 
 def _imported_top_modules(path: Path):

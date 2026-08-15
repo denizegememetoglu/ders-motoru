@@ -5,9 +5,15 @@ Study-time commands (serve, stats, import-legacy) are standard library
 only; nothing here phones anywhere but 127.0.0.1.
 
     ders new <slug> --title "..."      scaffold an empty course
+    ders add <slug> [files...]         drop sources in, run S0 ingest
+    ders build <slug>                  resolve + verify + write content/
+    ders doctor <slug>                 audit a course, write nothing
     ders serve [--port 8642]           serve engine + all courses + API
     ders stats [slug] [--days 14]      real engaged-time numbers, terminal bars
     ders import-legacy dump.json       import a browser localStorage dump
+
+Build-time commands (add/build/doctor) lazily import pipeline/, which needs
+the uv environment: run those as `uv run ./ders ...`.
 """
 from __future__ import annotations
 
@@ -60,6 +66,98 @@ def cmd_new(args) -> int:
     print(f"courses/{slug} hazır. Kaynakları courses/{slug}/sources/ altına at,")
     print("sonra: ders add / ders build (P3+P4).")
     return 0
+
+
+# ---------------------------------------------------------------- add/build/doctor
+
+def _course_dir(args) -> Path | None:
+    base = Path(args.courses_dir) if getattr(args, "courses_dir", None) else COURSES_DIR
+    course_dir = base / args.slug
+    if not course_dir.is_dir():
+        print(f"HATA: kurs yok: {course_dir}", file=sys.stderr)
+        return None
+    return course_dir
+
+
+def _print_issues(issues) -> tuple[int, int]:
+    n_err = n_warn = 0
+    for issue in issues:
+        print(str(issue))
+        if issue.level == "error":
+            n_err += 1
+        else:
+            n_warn += 1
+    return n_err, n_warn
+
+
+def cmd_add(args) -> int:
+    course_dir = _course_dir(args)
+    if course_dir is None:
+        return 1
+    try:
+        from pipeline.ingest.manifest import build_manifest
+    except ImportError as err:
+        print(f"HATA: pipeline bağımlılıkları eksik ({err}) — `uv run ./ders add ...`",
+              file=sys.stderr)
+        return 1
+    sources = course_dir / "sources"
+    sources.mkdir(exist_ok=True)
+    import shutil
+    for f in args.files:
+        src = Path(f)
+        if not src.is_file():
+            print(f"HATA: dosya yok: {src}", file=sys.stderr)
+            return 1
+        shutil.copy2(src, sources / src.name)
+        print(f"+ sources/{src.name}")
+    manifest = build_manifest(course_dir)
+    for record in manifest["sources"]:
+        pages = f" ({record['pages']} sayfa)" if record.get("pages") else ""
+        print(f"  {record['id']:<24} {record['kind']}{pages}")
+    for name in manifest.get("skipped", []):
+        print(f"  ! desteklenmeyen tür, atlandı: {name}")
+    print(f"{len(manifest['sources'])} kaynak hazır → şimdi: ders build {args.slug}")
+    return 0
+
+
+def cmd_build(args) -> int:
+    course_dir = _course_dir(args)
+    if course_dir is None:
+        return 1
+    try:
+        from pipeline.build import build_course
+    except ImportError as err:
+        print(f"HATA: pipeline bağımlılıkları eksik ({err}) — `uv run ./ders build ...`",
+              file=sys.stderr)
+        return 1
+    result = build_course(course_dir, run_code=not args.no_run_code,
+                          prefer_runner=args.runner)
+    n_err, n_warn = _print_issues(result.issues)
+    if result.built:
+        manifest = result.manifest
+        print(f"derlendi: {len(manifest['modules'])} modül, "
+              f"{len(manifest['imgSizes'])} görsel, {manifest['buildStamp']} "
+              f"({n_warn} uyarı)")
+        return 0
+    print(f"DERLENEMEDİ: {n_err} hata, {n_warn} uyarı — content/ değişmedi",
+          file=sys.stderr)
+    return 1
+
+
+def cmd_doctor(args) -> int:
+    course_dir = _course_dir(args)
+    if course_dir is None:
+        return 1
+    try:
+        from pipeline.build import doctor_course
+    except ImportError as err:
+        print(f"HATA: pipeline bağımlılıkları eksik ({err}) — `uv run ./ders doctor ...`",
+              file=sys.stderr)
+        return 1
+    issues = doctor_course(course_dir)
+    n_err, n_warn = _print_issues(issues)
+    print(f"özet: {n_err} hata, {n_warn} uyarı")
+    return 1 if n_err else 0
 
 
 # ---------------------------------------------------------------- serve
@@ -155,6 +253,25 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--icon", default="📘")
     p.add_argument("--deadline", help="ISO tarih, ör. 2026-09-01T12:00:00")
     p.set_defaults(fn=cmd_new)
+
+    p = sub.add_parser("add", help="kaynak dosyaları kursa kopyala, S0 ingest çalıştır")
+    p.add_argument("slug")
+    p.add_argument("files", nargs="*", help="PDF/xlsx/md/py... (boşsa sadece yeniden tara)")
+    p.add_argument("--courses-dir")
+    p.set_defaults(fn=cmd_add)
+
+    p = sub.add_parser("build", help="kursu derle: resolve + verify + content/")
+    p.add_argument("slug")
+    p.add_argument("--courses-dir")
+    p.add_argument("--no-run-code", action="store_true",
+                   help="code çözümlerini çalıştırma (hızlı ama expectedOutput güncellenmez)")
+    p.add_argument("--runner", choices=["node", "python"], default="node")
+    p.set_defaults(fn=cmd_build)
+
+    p = sub.add_parser("doctor", help="kursu denetle, hiçbir şey yazma")
+    p.add_argument("slug")
+    p.add_argument("--courses-dir")
+    p.set_defaults(fn=cmd_doctor)
 
     p = sub.add_parser("serve", help="motoru ve kursları 127.0.0.1'de sun")
     p.add_argument("--port", type=int, default=DEFAULT_PORT)

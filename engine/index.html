@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Ders</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/blocks.css">
+  <link rel="stylesheet" href="styles/views.css">
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <!-- Deferred classic scripts run before the module script (same queue). -->
+  <script defer src="vendor/katex/katex.min.js"></script>
+  <script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+</head>
+<body>
+  <div id="app"></div>
+
+  <!-- overlays the views share -->
+  <div id="tip" role="tooltip"></div>
+  <div id="toasts" aria-live="polite"></div>
+  <div id="unlockfx">
+    <div class="card">
+      <div class="big">🎉</div>
+      <h3 id="ufxT"></h3>
+      <p id="ufxP"></p>
+      <button id="ufxGo" class="primary">Devam →</button>
+    </div>
+  </div>
+  <div id="levelfx"></div>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

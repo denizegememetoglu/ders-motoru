@@ -1,0 +1,16 @@
+{
+  "terms": [
+    {
+      "term": "widget",
+      "short": "sıralanan sentetik parça",
+      "long": "Bu uydurma fabrikada renge ve ağırlığa göre sıralanan hayali nesne.",
+      "aliases": ["widgets"]
+    },
+    {
+      "term": "threshold",
+      "short": "karar eşiği",
+      "long": "Sınıflandırıcının bir widget'ı kabul etmek için istediği en düşük güven puanı.",
+      "aliases": ["eşik"]
+    }
+  ]
+}

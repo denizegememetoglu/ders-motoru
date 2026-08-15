@@ -1,0 +1,61 @@
+/* ============================================================
+   Design tokens — the single source of truth for the visual
+   identity. Terminal-dark ground, playful interactions.
+   Every color used anywhere in the engine is defined here.
+   ============================================================ */
+:root {
+  /* -- surfaces (dark purple-navy, deepest to raised) -- */
+  --bg-deep:   #14121f;   /* page ground                       */
+  --bg:        #1e1b2e;   /* main surface                      */
+  --bg-raise:  #262236;   /* cards, sidebar                    */
+  --bg-hover:  #2f2a42;   /* hover / active surface            */
+  --line:      #383153;   /* hairline borders                  */
+  --line-soft: #2b2642;   /* subtle separators                 */
+
+  /* -- text -- */
+  --text:      #f1eef9;
+  --text-mid:  #b8b3cc;
+  --text-dim:  #7d7796;
+
+  /* -- accents -- */
+  --amber:     #f0a868;   /* primary: actions, XP, focus       */
+  --amber-hi:  #ffc08a;
+  --amber-dim: rgba(240, 168, 104, 0.14);
+  --cyan:      #5fd0d6;   /* secondary: links, info, terms     */
+  --cyan-dim:  rgba(95, 208, 214, 0.12);
+  --violet:    #a08cf0;   /* structure: levels, formulas       */
+  --violet-dim:rgba(160, 140, 240, 0.13);
+  --green:     #6fd99a;   /* success                           */
+  --green-dim: rgba(111, 217, 154, 0.13);
+  --red:       #f2677a;   /* failure / danger                  */
+  --red-dim:   rgba(242, 103, 122, 0.13);
+  --flame-a:   #ff9d4d;   /* streak flame gradient             */
+  --flame-b:   #ff5f5f;
+
+  /* -- typography: monospace everywhere, that is the identity -- */
+  --font: ui-monospace, "JetBrains Mono", "Cascadia Code", "Fira Code",
+          "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  --fs-xs:   11px;
+  --fs-sm:   12.5px;
+  --fs-base: 14px;
+  --fs-md:   15.5px;
+  --fs-lg:   18px;
+  --fs-xl:   23px;
+  --fs-2xl:  30px;
+  --fs-hero: 52px;
+  --lh: 1.6;
+
+  /* -- spacing: 4px grid -- */
+  --s1: 4px;  --s2: 8px;  --s3: 12px; --s4: 16px;
+  --s5: 20px; --s6: 24px; --s8: 32px; --s10: 40px;
+
+  /* -- shape -- */
+  --r-sm: 4px;
+  --r:    8px;
+  --r-lg: 12px;
+
+  /* -- misc -- */
+  --prose-max: 68ch;
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  --focus-ring: 0 0 0 2px var(--bg-deep), 0 0 0 4px var(--amber);
+}

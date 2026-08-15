@@ -1,0 +1,18 @@
+{
+  "course": {
+    "id": "fixture",
+    "title": "Test Adası",
+    "subtitle": "Motorun bütün blok tiplerini deneyen sentetik kurs",
+    "icon": "🧪",
+    "deadline": null
+  },
+  "modules": ["m00.json", "m01.json", "m02.json"],
+  "imgSizes": {
+    "img/fig-widget.png": [480, 300],
+    "img/papers/test-paper/p01.png": [1075, 1521],
+    "img/papers/test-paper/p02.png": [1075, 1521]
+  },
+  "pyodide": { "packages": [], "files": [] },
+  "built": true,
+  "buildStamp": "fixture-v1"
+}

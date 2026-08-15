@@ -1,0 +1,107 @@
+{
+  "id": "m01",
+  "num": 2,
+  "title": "Makale okuma",
+  "subtitle": "Sentetik makalenin üstünde gezinme ve etkileşim",
+  "icon": "📄",
+  "estMinutes": 12,
+  "blocks": [
+    { "type": "h", "text": "Makale ne söylüyor?" },
+    {
+      "type": "text",
+      "html": "Aşağıdaki sayfa tamamen uydurma bir makaleden geliyor. Pinlere tıklayıp kritik cümleleri bul; sonra sayfa 2'de threshold değerinin geçtiği yeri kendin bulacaksın."
+    },
+    {
+      "type": "paperPage",
+      "paper": "test-paper",
+      "page": 1,
+      "intro": "giriş ve yöntem",
+      "hotspots": [
+        {
+          "id": "p1-accuracy",
+          "label": "%42 iyileşme",
+          "explain": "Ana sonuç bu cümlede: sınıflandırıcı eklenince doğruluk <b>%42</b> arttı.",
+          "box": [0.3808, 0.27015, 0.26611, 0.01795]
+        },
+        {
+          "id": "p1-conveyor",
+          "label": "Sabit hızlı bant",
+          "explain": "Bant hızı sabit — bu varsayım olmadan zaman ölçümleri anlamsızlaşır.",
+          "box": [0.09412, 0.22942, 0.57231, 0.03831]
+        },
+        {
+          "id": "p1-missing",
+          "label": "Çözülemeyen örnek",
+          "explain": "Bu hotspot'un kutusu bilerek yok — motorun eksik-kutu yolunu test eder."
+        }
+      ]
+    },
+    {
+      "type": "hotspotHunt",
+      "paper": "test-paper",
+      "page": 2,
+      "prompt": "Eşik değerinin (0.75) verildiği cümleye tıkla.",
+      "_target": [0.09412, 0.1276, 0.18704, 0.01795],
+      "explain": "Sonuçlar bölümünün ilk cümlesi: <b>threshold value of 0.75</b>.",
+      "xp": 25
+    },
+    {
+      "type": "match",
+      "prompt": "Kavramı karşılığıyla eşleştir.",
+      "pairs": [
+        { "left": "threshold", "right": "karar eşiği" },
+        { "left": "conveyor", "right": "taşıma bandı" },
+        { "left": "reject bin", "right": "ret kutusu" }
+      ]
+    },
+    {
+      "type": "order",
+      "prompt": "Bir widget'ın başına gelenleri sıraya diz.",
+      "items": [
+        "Banda girer",
+        "Fotoğraflanır",
+        "Güven puanı hesaplanır",
+        "Kabul ya da ret edilir"
+      ],
+      "explain": "Akış hep aynı: bant → kamera → puan → karar."
+    },
+    {
+      "type": "sayIt",
+      "en": "The widget is accepted when the confidence score of the classifier exceeds the decision threshold on the conveyor.",
+      "tr": "Widget, banttaki sınıflandırıcının güven puanı karar eşiğini geçtiğinde kabul edilir.",
+      "keywords": ["classifier", "threshold", "conveyor"],
+      "minKeywords": 2
+    },
+    {
+      "type": "flashcard",
+      "front": "Makaledeki ana sonuç neydi?",
+      "back": "Sınıflandırıcı eklenince sıralama doğruluğu <b>%42</b> arttı."
+    },
+    {
+      "type": "checkpoint",
+      "questions": [
+        {
+          "type": "quiz",
+          "id": "cp-sonuc",
+          "q": "Makalenin bildirdiği iyileşme yüzde kaçtı?",
+          "choices": ["%12", "%42", "%75", "%95"],
+          "answer": 1,
+          "explain": "Giriş bölümündeki cümle: accuracy improved by 42 percent."
+        },
+        {
+          "type": "multi",
+          "id": "cp-varsayim",
+          "q": "Makalenin dayandığı varsayımlar hangileri?",
+          "choices": [
+            "Bant sabit hızda",
+            "Widgetlar gerçek veriden geliyor",
+            "Eşik 0.75",
+            "Kamera renkli çekiyor olmak zorunda değil"
+          ],
+          "answers": [0, 2],
+          "explain": "Sabit hız ve 0.75 eşiği metinde açıkça geçiyor; veri tamamen sentetik."
+        }
+      ]
+    }
+  ]
+}

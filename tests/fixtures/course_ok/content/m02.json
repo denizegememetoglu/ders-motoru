@@ -1,0 +1,89 @@
+{
+  "id": "m02",
+  "num": 3,
+  "title": "Kod ve final",
+  "subtitle": "Karar kuralını kendin yaz, sonra final sınavı",
+  "icon": "💻",
+  "estMinutes": 15,
+  "blocks": [
+    { "type": "h", "text": "Kuralı koda dök" },
+    {
+      "type": "text",
+      "html": "Teori bitti. Şimdi karar kuralını çalışan Python'a çevir — tarayıcının içinde, hiçbir yere bağlanmadan."
+    },
+    {
+      "type": "code",
+      "title": "Ret oranını hesapla",
+      "starter": "scores = [0.91, 0.42, 0.77, 0.65, 0.88, 0.30, 0.79, 0.95]\nthreshold = 0.75\n# TODO: eşik altında kalan puanları say,\n# reject_rate değişkenini hesapla ve print ile yazdır\n",
+      "solution": "scores = [0.91, 0.42, 0.77, 0.65, 0.88, 0.30, 0.79, 0.95]\nthreshold = 0.75\nrejected = [s for s in scores if s < threshold]\nreject_rate = len(rejected) / len(scores)\nprint(f\"reject_rate = {reject_rate:.2f}\")\n",
+      "checks": [
+        { "pattern": "reject_rate", "msg": "reject_rate adında bir değişken hesapla" },
+        { "pattern": "threshold", "msg": "eşiği threshold değişkeni üzerinden kullan" },
+        { "pattern": "print", "msg": "sonucu print ile yazdır" }
+      ],
+      "expectedOutput": "reject_rate = 0.38",
+      "xp": 40
+    },
+    {
+      "type": "code",
+      "title": "Eşiği yazdır",
+      "starter": "# threshold değişkenini tanımla ve \"esik:\" etiketiyle yazdır\n",
+      "solution": "threshold = 0.75\nprint(\"esik:\", threshold)\n",
+      "expectedOutput": "esik: 0.75"
+    },
+    {
+      "type": "callout",
+      "variant": "warn",
+      "title": "Sık hata",
+      "html": "Ret oranını <b>kabul edilenlerle</b> bölme — payda her zaman bütün widget sayısıdır."
+    },
+    {
+      "type": "callout",
+      "variant": "story",
+      "html": "Uydurma fabrikanın efsanesi: eşiği 0.10'a çeken vardiya, ret kutusunu boş ama sevkiyatı şikâyet dolu bulmuş."
+    },
+    {
+      "type": "callout",
+      "variant": "key",
+      "html": "Eşik bir <b>takas</b> düğmesidir: yukarı çekersen hata azalır ama verim düşer; aşağı çekersen tersi olur."
+    },
+    {
+      "type": "boss",
+      "title": "Final sınavı",
+      "passPct": 60,
+      "questions": [
+        {
+          "id": "b-kural",
+          "q": "Karar kuralını kendi cümlelerinle anlat: puan ve eşik nasıl karşılaştırılıyor, iki olası sonuç ne?",
+          "difficulty": 1,
+          "keywords": ["puan", "kabul", "ret"],
+          "minKeywords": 2,
+          "trHint": "Formül bloğundaki iki satırlı kuralı düz yazıya çevir.",
+          "model": "Sınıflandırıcının güven puanı eşikle karşılaştırılır: puan eşiğe eşit ya da büyükse widget <b>kabul</b> edilir, küçükse <b>ret</b> kutusuna düşer.",
+          "coaching": "Cevabında iki sonucu da adlandırdığından emin ol — sadece 'kabul edilir' demek kuralın yarısıdır."
+        },
+        {
+          "id": "b-takas",
+          "q": "Eşiği yükseltmenin ve düşürmenin sonuçlarını karşılaştır. Hangi durumda hangi hata artar?",
+          "difficulty": 2,
+          "keywords": ["verim", "hata", "takas"],
+          "minKeywords": 2,
+          "trHint": "Kilit bilgi callout'undaki takas fikrini iki yöne de uygula.",
+          "model": "Eşik yükselirse hatalı kabul azalır ama verim düşer; eşik düşerse verim artar ama yanlış sınıflanmış widgetlar geçer. Bu bir <b>takas</b>tır, tek doğru değer yoktur.",
+          "coaching": "İki yönü de yaz: sadece 'hata azalır' diyen cevap takası göstermez."
+        },
+        {
+          "id": "b-oran",
+          "q": "Ret oranı nasıl hesaplanır? Kodda yazdığın hesabı adım adım anlat.",
+          "difficulty": 3,
+          "keywords": ["eşik", "böl", "oran"],
+          "minKeywords": 2,
+          "xp": 35,
+          "trHint": "Kod bloğundaki reject_rate satırını hatırla — pay ne, payda ne?",
+          "model": "Eşik altında kalan puanlar sayılır, bu sayı <b>bütün</b> widget sayısına bölünür: reject_rate = ret_sayısı / toplam. Örnekte 3/8 = 0.38.",
+          "coaching": "Paydanın toplam sayı olduğunu açıkça söyle; 'kabul edilenlere bölünür' en sık hata."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "id": "m00",
+  "num": 1,
+  "title": "Temeller",
+  "subtitle": "Widget sıralamanın uydurma dünyasına giriş",
+  "icon": "📐",
+  "estMinutes": 10,
+  "blocks": [
+    { "type": "h", "text": "Sistem ne yapıyor?" },
+    {
+      "type": "text",
+      "html": "Hayali fabrikamızda bir <b>widget</b> bandın üstünde ilerler, kamera onu fotoğraflar ve sınıflandırıcı bir güven puanı üretir. Puan \\(s \\in [0, 1]\\) aralığındadır; threshold üstündeyse widget kabul edilir."
+    },
+    {
+      "type": "callout",
+      "variant": "why",
+      "title": "Neden eşik var?",
+      "html": "Sınıflandırıcı asla yüzde yüz emin değildir. Eşik, <i>ne kadar emin olursa kabul ederiz</i> sorusunun tek sayılık cevabıdır."
+    },
+    {
+      "type": "callout",
+      "variant": "say",
+      "html": "Sınavda sorulursa şöyle de: <b>accept if score exceeds the decision threshold</b>."
+    },
+    {
+      "type": "formula",
+      "tex": "\\text{kabul} = \\begin{cases} 1 & s \\ge \\tau \\\\ 0 & s < \\tau \\end{cases}",
+      "explain": "Karar kuralı budur: puan eşiği geçerse kabul, geçmezse ret kutusu.",
+      "legend": [
+        { "sym": "s", "meaning": "sınıflandırıcının güven puanı" },
+        { "sym": "\\tau", "meaning": "karar eşiği (threshold)" }
+      ]
+    },
+    {
+      "type": "table",
+      "headers": ["Eşik", "Kabul oranı", "Hata"],
+      "rows": [
+        ["0.50", "yüksek", "çok"],
+        ["0.75", "orta", "az"],
+        ["0.95", "düşük", "çok az"]
+      ]
+    },
+    {
+      "type": "steps",
+      "items": [
+        { "title": "Fotoğrafla", "html": "Her widget bant üstünde <b>iki kez</b> fotoğraflanır." },
+        { "title": "Puanla", "html": "Sınıflandırıcı 0 ile 1 arasında bir güven puanı verir." },
+        { "title": "Karar ver", "html": "Puan eşiği geçerse kabul; geçmezse ret kutusuna düşer." }
+      ]
+    },
+    {
+      "type": "img",
+      "src": "img/fig-widget.png",
+      "alt": "Üç bantlı sentetik verim grafiği",
+      "caption": "Sentetik verim karşılaştırması — tamamı uydurma sayılar."
+    },
+    {
+      "type": "quiz",
+      "q": "Puan eşiğin <b>altında</b> kalırsa widget'a ne olur?",
+      "choices": ["Kabul edilir", "Ret kutusuna düşer", "Tekrar fotoğraflanır", "Bant durur"],
+      "answer": 1,
+      "explain": "Karar kuralı ikili: eşik üstü kabul, eşik altı ret."
+    },
+    {
+      "type": "multi",
+      "q": "Hangileri sistemin gerçek parçaları? (Birden fazla seç)",
+      "choices": ["Kamera", "Barometre", "Sınıflandırıcı", "Termometre"],
+      "answers": [0, 2],
+      "explain": "Bant üstünde yalnızca kamera ve sınıflandırıcı çalışıyor."
+    },
+    {
+      "type": "fill",
+      "prompt": "Makalede kullanılan eşik değeri kaçtı? (sayı olarak yaz)",
+      "accept": ["0.75", "0,75"],
+      "hint": "Sonuçlar bölümünde geçiyor; 0 ile 1 arasında."
+    },
+    {
+      "type": "flashcard",
+      "front": "<b>threshold</b> ne demek?",
+      "back": "Karar eşiği — kabul için gereken en düşük güven puanı: \\(s \\ge \\tau\\)."
+    },
+    {
+      "type": "checkpoint",
+      "questions": [
+        {
+          "type": "quiz",
+          "id": "cp-kural",
+          "q": "Karar kuralı hangi iki sonuçtan birini üretir?",
+          "choices": ["kabul / ret", "hızlı / yavaş", "renkli / renksiz", "ağır / hafif"],
+          "answer": 0,
+          "explain": "Kural ikilidir: kabul ya da ret."
+        },
+        {
+          "type": "quiz",
+          "id": "cp-puan",
+          "q": "Güven puanı hangi aralıktadır?",
+          "choices": ["0 ile 1", "1 ile 10", "0 ile 100", "-1 ile 1"],
+          "answer": 0,
+          "explain": "Puan \\([0, 1]\\) aralığında bir olasılık gibidir."
+        },
+        {
+          "type": "fill",
+          "id": "cp-esik",
+          "prompt": "Eşiğin sembolü hangi Yunan harfiydi? (adını yaz)",
+          "accept": ["tau", "τ"],
+          "hint": "Formül bloğundaki legend'e bak."
+        }
+      ]
+    }
+  ]
+}

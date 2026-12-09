@@ -19,3 +19,7 @@ node_modules/
 
 # Local denylist for scripts/check_domain_residue.py
 .residue-denylist
+
+# Tool output
+graphify-out/
+.pytest_cache/
